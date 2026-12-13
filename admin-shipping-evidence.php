@@ -53,7 +53,7 @@ $edit=max(0,(int)($_GET['edit']??0));$r=['id'=>0,'city'=>'','carrier'=>'Servient
 foreach($items as $item){if((int)$item['id']===$edit){$r=$item;break;}}
 ?>
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Envíos seguros | Administración</title>
-<link rel="stylesheet" href="<?=rerShippingEsc($baseurl.'assets/css/font-awesome.css')?>"><link rel="stylesheet" href="<?=rerShippingEsc($baseurl.'admin-modern.css?v=16')?>"><link rel="stylesheet" href="<?=rerShippingEsc($baseurl.'shipping-evidence.css?v=1')?>"></head>
+<link rel="stylesheet" href="<?=rerShippingEsc($baseurl.'assets/css/font-awesome.css')?>"><link rel="stylesheet" href="<?=rerShippingEsc($baseurl.'admin-modern.css?v=16')?>"><link rel="stylesheet" href="<?=rerShippingEsc($baseurl.'shipping-evidence.css?v=2')?>"></head>
 <body><div class="admin-page-shell"><?php $adminActiveSection='shipping-evidence';require __DIR__.'/admin-menu.php';?><main class="admin-page-content">
 <h1>Envíos seguros</h1><p>Administra únicamente capturas originales anonimizadas. Agrupa imágenes de un mismo envío. Los agradecimientos por la guía no prueban la recepción.</p>
 <?php if(!$ready):?><p role="alert">No se pudo preparar el módulo. Revisa la conexión y los permisos de MySQL.</p><?php else:?>
@@ -67,7 +67,8 @@ foreach($items as $item){if((int)$item['id']===$edit){$r=$item;break;}}
 <label>Estado<select name="status"><?php foreach($labels as $k=>$v):?><option value="<?=rerShippingEsc($k)?>" <?=$k===$r['status']?'selected':''?>><?=rerShippingEsc($v)?></option><?php endforeach;?></select></label>
 <label>Descripción (opcional)<textarea name="description" maxlength="500" rows="3"><?=rerShippingEsc($r['description'])?></textarea></label>
 <label>Orden de visualización<input type="number" name="display_order" value="<?=(int)$r['display_order']?>"></label>
-<?php if($r['images']):?><div class="rer-admin-shipping-images"><?php foreach($r['images'] as $i):?><div><a href="<?=rerShippingEsc(rerShippingImageUrl($baseurl,$i,false,true))?>" target="_blank" rel="noopener"><img alt="Previsualizar evidencia" src="<?=rerShippingEsc(rerShippingImageUrl($baseurl,$i,true,true))?>"></a><label><span><input type="checkbox" name="remove_images[]" value="<?=$i?>"> Quitar</span></label></div><?php endforeach;?></div><?php endif;?>
+<?php if($r['images']):?><div class="rer-admin-shipping-images"><?php foreach($r['images'] as $i):?><div><a href="<?=rerShippingEsc(rerShippingImageUrl($baseurl,$i,false,true))?>" target="_blank" rel="noopener"><img alt="Previsualizar evidencia" src="<?=rerShippingEsc(rerShippingImageUrl($baseurl,$i,true,true))?>"></a><label><span><input type="checkbox" name="remove_images[]" value="<?=$i?>"> Eliminar al guardar</span></label></div><?php endforeach;?></div><?php endif;?>
+<p class="admin-muted">Para agregar imágenes nuevas, desmarca «Publicada», guarda y revisa las capturas; después puedes publicar. Para eliminar una imagen marca «Eliminar al guardar» y guarda los cambios. Si eliminas la última imagen, desmarca «Publicada».</p>
 <label>Agregar imágenes anonimizadas (máx. 10 por operación, 8 MB cada una)<input type="file" name="images[]" multiple accept="image/png,image/jpeg,image/webp"></label>
 <label><span><input type="checkbox" name="is_featured" <?=$r['is_featured']?'checked':''?>> Destacada</span></label>
 <?php if($r['id']):?><label><span><input type="checkbox" name="privacy_reviewed"> He revisado las imágenes y confirmo anonimización y autorización de publicación.</span></label><label><span><input type="checkbox" name="is_published" <?=$r['is_published']?'checked':''?>> Publicada</span></label><?php else:?><p>Los registros nuevos se guardan ocultos.</p><?php endif;?>

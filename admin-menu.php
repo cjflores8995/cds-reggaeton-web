@@ -167,6 +167,7 @@ if(!function_exists("adminMenuCurrentTitle")){
             "artists" => "Artistas",
             "pictures" => "Imágenes",
             "inventory-sales" => "Inventario y ventas",
+            "shipping-evidence" => "Envíos seguros",
             "orders" => "Pedidos",
             "sales-studio" => "Sales Studio",
             "settings" => "Configuración",
@@ -290,6 +291,12 @@ $adminNavigation = [
         "icon" => "fa-usd",
         "url" => $baseurl . "admin-inventory-sales.php",
         "active" => $adminActiveSection === "inventory-sales"
+    ],
+    [
+        "name" => "Envíos seguros",
+        "icon" => "fa-shield",
+        "url" => $baseurl . "admin-shipping-evidence.php",
+        "active" => $adminActiveSection === "shipping-evidence"
     ],
     [
         "name" => "Pedidos",

@@ -14,7 +14,7 @@ ksort($cities); $labels=rerShippingStatuses();
 <meta name="robots" content="<?=rerShippingEsc(seoPublicRobots())?>">
 <link rel="canonical" href="<?=rerShippingEsc(seoUrl('envios-seguros'))?>">
 <link rel="icon" href="<?=rerShippingEsc(seoPublicFaviconUrl())?>" type="image/png">
-<?php foreach(['store.css?v=3','store-branding.css?v=1','store-footer.css?v=1','store-mobile.css?v=5','shipping-evidence.css?v=4'] as $css): ?>
+<?php foreach(['store.css?v=3','store-branding.css?v=1','store-footer.css?v=1','store-mobile.css?v=5','shipping-evidence.css?v=5'] as $css): ?>
 <link rel="stylesheet" href="<?=rerShippingEsc($storeBaseUrl.$css)?>" <?=$css==='store-mobile.css?v=5'?'media="(max-width: 760px)"':''?>>
 <?php endforeach; ?>
 <script src="<?=rerShippingEsc($storeBaseUrl.'shipping-evidence.js?v=1')?>" defer></script></head><body>

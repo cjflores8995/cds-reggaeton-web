@@ -1266,7 +1266,7 @@ if(isset($_GET["editpost"])){
                                 type="url"
                                 name="socialyoutube"
                                 placeholder="https://www.youtube.com/@canal"
-                                value="<?php echo adminEsc($cfg->socialyoutube ?? "https://www.youtube.com/@reggaeton.el.real"); ?>"
+                                value="<?php echo adminEsc($cfg->socialyoutube ?? "https://www.youtube.com/@reggaetonelreal"); ?>"
                             >
                         </div>
 

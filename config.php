@@ -354,8 +354,8 @@ $cfg->saleswhatsapp = "593959696235";
 $cfg->servientregaquito = 2.60;
 $cfg->servientregaoutsidequito = 5.90;
 $cfg->socialtiktok = "https://www.tiktok.com/@reggaeton.el.real";
-$cfg->socialyoutube = "https://www.youtube.com/@reggaeton.el.real";
-$cfg->socialyoutube_channel_v2 = true;
+$cfg->socialyoutube = "https://www.youtube.com/@reggaetonelreal";
+$cfg->socialyoutube_channel_v3 = true;
 $cfg->socialtelegram = "https://t.me/reggaetonelreal";
 $cfg->socialinstagram = "";
 $cfg->socialfacebook = "";
@@ -498,9 +498,9 @@ if(isset($cfg->about) && is_string($cfg->about)){
 
 // One-time owner-approved channel update, including installations with a stored old URL.
 // Persist via the existing configuration migration so future admin edits remain possible.
-if(empty($cfg->socialyoutube_channel_v2)){
-    $cfg->socialyoutube = "https://www.youtube.com/@reggaeton.el.real";
-    $cfg->socialyoutube_channel_v2 = true;
+if(empty($cfg->socialyoutube_channel_v3)){
+    $cfg->socialyoutube = "https://www.youtube.com/@reggaetonelreal";
+    $cfg->socialyoutube_channel_v3 = true;
     $brandConfigChanged = true;
 }
 
@@ -575,7 +575,7 @@ if(!isset($cfg->socialtiktok)){
 }
 
 if(!isset($cfg->socialyoutube)){
-    $cfg->socialyoutube = "https://www.youtube.com/@reggaeton.el.real";
+    $cfg->socialyoutube = "https://www.youtube.com/@reggaetonelreal";
 }
 
 if(!isset($cfg->socialtelegram) || trim((string)$cfg->socialtelegram) === ""){

@@ -1,13 +1,15 @@
 <?php
 // Only public, sold inventory; never query or render private sale prices or buyers.
 function rerSoldEsc($value){return htmlspecialchars((string)$value,ENT_QUOTES,'UTF-8');}
-function rerSoldRows($connection,$tableposts,$tableartists,$limit=6,$offset=0){
+function rerSoldRows($connection,$tableposts,$tableartists,$limit=6,$offset=0,$random=false){
     $limit=max(1,min(25,(int)$limit));$offset=max(0,(int)$offset);
+    // Random selection is opt-in for the homepage only; archive pagination stays stable.
+    $order=$random===true?'RAND()':'(p.sold_at IS NULL) ASC,p.sold_at DESC,p.id DESC';
     try{
         $sql="SELECT p.id,p.artist,p.album,p.title,p.picture,p.sold_at,a.name AS artist_name
             FROM $tableposts p LEFT JOIN $tableartists a ON a.id=p.artistid
             WHERE p.active=1 AND p.stock=0
-            ORDER BY (p.sold_at IS NULL) ASC,p.sold_at DESC,p.id DESC LIMIT $limit OFFSET $offset";
+            ORDER BY $order LIMIT $limit OFFSET $offset";
         $result=mysqli_query($connection,$sql);
         $rows=[];
         while($result && ($row=mysqli_fetch_assoc($result))){$rows[]=$row;}

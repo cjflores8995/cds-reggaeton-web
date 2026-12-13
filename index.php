@@ -86,7 +86,7 @@ $storeSocialLinks = [
     ],
     [
         'label' => 'YouTube',
-        'handle' => '@instrumentalesyalgomas7923',
+        'handle' => '@reggaeton.el.real',
         'url' => trim((string)($socialyoutube ?? ''))
     ],
     [
@@ -604,6 +604,8 @@ $seoHomeJsonLd = [
             </div>
         </section>
 
+        <?php require __DIR__ . '/shipping-evidence-banner.php'; ?>
+
         <?php if (count($storeSocialLinks) > 0): ?>
             <section class="social-highlight" aria-labelledby="socialHighlightTitle">
                 <div class="page-shell social-highlight__shell">
@@ -642,7 +644,6 @@ $seoHomeJsonLd = [
             </section>
         <?php endif; ?>
 
-        <?php require __DIR__ . '/shipping-evidence-banner.php'; ?>
         <?php require __DIR__ . '/home-featured-view.php'; ?>
 
         <section class="catalog-section" id="catalogo">

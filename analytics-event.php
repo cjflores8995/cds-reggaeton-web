@@ -40,6 +40,7 @@ if(!function_exists("analyticsAllowedEvents")){
             "checkout_validation_failed",
             "checkout_whatsapp",
             "social_click",
+            "sold_showcase_click",
             "tiktok_click",
             "not_found"
         ];

@@ -438,7 +438,7 @@ require __DIR__ . "/artist-collection-runtime.php";
         ></script>
         <script
             defer
-            src="<?php echo storeFooterEsc($footerAssetBaseUrl); ?>store-analytics.js?v=3"
+            src="<?php echo storeFooterEsc($footerAssetBaseUrl); ?>store-analytics.js?v=4"
         ></script>
     <?php } ?>
 <?php } ?>

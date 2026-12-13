@@ -297,6 +297,7 @@ if(!function_exists("analyticsDashboardEventLabel")){
             "artist_filter" => "Filtro de artista",
             "sort_changed" => "Ordenamiento",
             "social_click" => "Clic social",
+            "sold_showcase_click" => "Clic en CDs vendidos",
             "not_found" => "No encontrado",
             "add_to_cart" => "Agregó al carrito",
             "remove_from_cart" => "Quitó del carrito",
@@ -360,7 +361,7 @@ if(!function_exists("analyticsDashboardActivity")){
         $eventType = trim((string)($options["event_type"] ?? ""));
         $traffic = trim((string)($options["traffic"] ?? ""));
         $allowedTypes = [
-            "store_view","product_view","gallery_image_view","search","artist_filter","sort_changed","social_click","not_found",
+            "store_view","product_view","gallery_image_view","search","artist_filter","sort_changed","social_click","sold_showcase_click","not_found",
             "add_to_cart","remove_from_cart","cart_open","checkout_started","checkout_validation_failed","checkout_whatsapp","analytics_test"
         ];
         $allowedTraffic = ["human","internal_test","known_bot","suspected_bot"];

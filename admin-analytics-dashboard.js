@@ -446,6 +446,7 @@
                 metric("WhatsApp", number(overview.whatsapp_sessions), percent(rates.session_to_whatsapp) + " de sesiones", true) +
                 metric("Valor potencial", money(overview.potential_value), "no ventas confirmadas", true) +
                 metric("Envíos seguros", number(overview.shipping_evidence_views), number(overview.shipping_evidence_visitors) + " visitantes · " + number(overview.shipping_evidence_sessions) + " sesiones") +
+                metric("Historial de vendidos", number(overview.sold_archive_views), number(overview.sold_archive_clicks) + " clics al historial · " + number(overview.sold_browse_clicks) + " al catálogo") +
             '</section>' +
             '<div class="analytics-dashboard-grid-two analytics-dashboard-grid-two--charts">' +
                 chartPanel("Actividad diaria", "Sesiones y vistas de CD a lo largo del período.", "analyticsDailyChart", "is-wide-chart") +
@@ -862,6 +863,7 @@
             ["checkout_validation_failed", "Validación checkout"],
             ["checkout_whatsapp", "Comprar por WhatsApp"],
             ["social_click", "Clic social"],
+            ["sold_showcase_click", "Clic en CDs vendidos"],
             ["not_found", "No encontrado"],
             ["analytics_test", "Prueba Analytics"]
         ];

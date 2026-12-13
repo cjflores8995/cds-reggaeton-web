@@ -52,3 +52,7 @@ location = /sitemap.xml {
 # Shipping evidence routing; merge into active server configuration.
 location ~ ^/envios-seguros/?$ { rewrite ^ /envios-seguros.php last; }
 location ~* ^/shipping-evidence-(?:helper|banner)\.php$ { return 404; }
+
+# Public sold archive (merge into active server config).
+location ~ ^/cds-vendidos/?$ { rewrite ^ /cds-vendidos.php last; }
+location ~* ^/(?:home-sold-showcase|store-sold-showcase-helper)\.php$ { return 404; }

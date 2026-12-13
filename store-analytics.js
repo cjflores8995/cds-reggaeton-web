@@ -135,6 +135,8 @@
             landingType = "artist";
         } else if (query(".rer-shipping-page")) {
             landingType = "shipping_evidence";
+        } else if (query(".rer-sold-archive")) {
+            landingType = "sold_archive";
         }
 
         track("store_view", {
@@ -282,6 +284,20 @@
         });
     }
 
+    function initializeSoldShowcase() {
+        queryAll("[data-sold-action]").forEach(function (link) {
+            link.addEventListener("click", function () {
+                var action = String(link.dataset.soldAction || "");
+                if (action === "browse_available" || action === "open_archive") {
+                    track("sold_showcase_click", {
+                        event_value: action,
+                        event_data: { location: query(".rer-sold-archive") ? "sold_archive" : "home" }
+                    });
+                }
+            });
+        });
+    }
+
     function initializeSocialClicks() {
         queryAll(".footer-social-links a").forEach(function (link) {
             link.addEventListener("click", function () {
@@ -413,6 +429,7 @@
         initializeSort();
         initializeGallery();
         initializeSocialClicks();
+        initializeSoldShowcase();
         initializeCartEvents();
     });
 })();

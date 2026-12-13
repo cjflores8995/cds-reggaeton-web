@@ -152,9 +152,10 @@ if(!function_exists("analyticsPhase2PrepareEvent")){
             // Distinguish evidence visits while retaining existing session and dedupe rules.
             $path = (string)(parse_url((string)($event["page_path"] ?? ""), PHP_URL_PATH) ?? "");
             $shippingEvidence = preg_match('~(?:^|/)envios-seguros(?:[.]php)?/?$~iD', $path) === 1;
-            $event["event_value"] = $shippingEvidence ? "shipping_evidence" : "store";
-            if($shippingEvidence){
-                $data["landing_type"] = "shipping_evidence";
+            $soldArchive = preg_match('~(?:^|/)cds-vendidos(?:[.]php)?/?$~iD', $path) === 1;
+            $event["event_value"] = $shippingEvidence ? "shipping_evidence" : ($soldArchive ? "sold_archive" : "store");
+            if($shippingEvidence || $soldArchive){
+                $data["landing_type"] = $event["event_value"];
             }
         }
 
@@ -259,6 +260,15 @@ if(!function_exists("analyticsPhase2PrepareEvent")){
             }
         }
 
+        if($type === "sold_showcase_click"){
+            $action = (string)($event["event_value"] ?? "");
+            if(!in_array($action, ["browse_available", "open_archive"], true)){return null;}
+            $event["product_id"] = null;
+            $event["artist_id"] = null;
+            $path = (string)(parse_url((string)($event["page_path"] ?? ""), PHP_URL_PATH) ?? "");
+            $data = ["location" => preg_match('~(?:^|/)cds-vendidos(?:[.]php)?/?$~iD', $path) ? "sold_archive" : "home"];
+        }
+
         if($type === "social_click"){
             $allowedSocials = [
                 "tiktok",
@@ -316,6 +326,7 @@ if(!function_exists("analyticsPhase2DuplicateWindow")){
             "artist_filter" => 5,
             "sort_changed" => 5,
             "social_click" => 3,
+            "sold_showcase_click" => 3,
             "not_found" => 30
         ];
 

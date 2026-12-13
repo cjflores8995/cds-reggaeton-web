@@ -2,7 +2,7 @@
 // Internal one-time import of the approved, irreversibly redacted evidence set.
 // No HTTP input is accepted. The source images are stored under /database (blocked by web-server rules).
 require_once __DIR__ . '/../../shipping-evidence-helper.php';
-function rerShippingSeedInitial($db){
+function rerShippingSeedOriginal($db){
     $seed = 'rer_shipping_20261212_v1';
     $lock = ''; 
     $locked = false;
@@ -40,7 +40,7 @@ function rerShippingSeedInitial($db){
             ['Tulcán','2026-04-16','documented','Guía de envío de CDs.',[2191]],
             ['Tulcán','2026-03-12','documented','Comprobante de envío y comunicación con comprador.',[2189,2190]],
             ['Tulcán','2025-12-13','documented','Comprobante de envío y coordinación.',[2187,2188]],
-            ['',null,'coordinated','Entrega coordinada con una persona designada por el comprador.',[2224]],
+            ['Quito',null,'coordinated','Entrega coordinada con una persona designada por el comprador.',[2224]],
         ];
         $hashes = [
             2187 => '33236af3c728d29f276d95b6319a9a27e864971e67a054988ad27773102ee09f',
@@ -113,5 +113,52 @@ function rerShippingSeedInitial($db){
             try { $st = $db->prepare('SELECT RELEASE_LOCK(?)'); $st->bind_param('s',$lock); $st->execute(); $st->close(); }
             catch (Throwable $ignored) { /* connection releases lock on close */ }
         }
+    }
+}
+
+// Apply the owner-confirmed city correction once, including existing installations.
+// Never recreate deleted evidence or overwrite a later nonempty city assignment.
+function rerShippingSeedInitial($db){
+    if (!rerShippingSeedOriginal($db)) return false;
+    $key = 'rer_shipping_20261213_quito_2224_v1';
+    $hash = 'de45bfb9477ee9aa7e2bafaf2a1ea06d994ef72a1860f2bb03d0710f60d1d1be';
+    $transaction = false;
+    try {
+        $st = $db->prepare('SELECT 1 FROM rer_shipping_seed_history WHERE seed_key=?');
+        if (!$st || !$st->bind_param('s',$key) || !$st->execute() || !$st->store_result()) throw new RuntimeException('Correction history unavailable');
+        $done = $st->num_rows > 0;
+        $st->close();
+        if ($done) return true;
+        if (!$db->begin_transaction()) throw new RuntimeException('Correction transaction unavailable');
+        $transaction = true;
+        // Claim the correction inside the same transaction as the update.
+        // A concurrent request waits on the unique seed key and then does nothing.
+        $st = $db->prepare('INSERT INTO rer_shipping_seed_history (seed_key) VALUES (?) ON DUPLICATE KEY UPDATE seed_key=seed_key');
+        if (!$st || !$st->bind_param('s',$key) || !$st->execute()) throw new RuntimeException('Correction marker unavailable');
+        $claimed = $st->affected_rows === 1;
+        $st->close();
+        if ($claimed) {
+            $st = $db->prepare("SELECT DISTINCT e.id FROM rer_shipping_evidence e JOIN rer_shipping_image i ON i.evidence_id=e.id WHERE e.status='coordinated' AND e.carrier='Entrega directa o coordinada' AND SHA2(i.image_data,256)=? FOR UPDATE");
+            if (!$st || !$st->bind_param('s',$hash) || !$st->execute() || !$st->store_result()) throw new RuntimeException('Correction target lookup failed');
+            if ($st->num_rows > 1) throw new RuntimeException('Ambiguous correction target');
+            $id = null;
+            if ($st->num_rows === 1) {
+                $st->bind_result($id);
+                if (!$st->fetch()) throw new RuntimeException('Correction target read failed');
+            }
+            $st->close();
+            if ($id !== null) {
+                $st = $db->prepare("UPDATE rer_shipping_evidence SET city='Quito' WHERE id=? AND TRIM(city)=''");
+                if (!$st || !$st->bind_param('i',$id) || !$st->execute()) throw new RuntimeException('Quito correction failed');
+                $st->close();
+            }
+        }
+        if (!$db->commit()) throw new RuntimeException('Correction commit failed');
+        $transaction = false;
+        return true;
+    } catch (Throwable $e) {
+        if ($transaction) $db->rollback();
+        error_log('Shipping evidence Quito correction failed: '.$e->getMessage());
+        return false;
     }
 }

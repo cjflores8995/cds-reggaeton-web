@@ -149,7 +149,13 @@ if(!function_exists("analyticsPhase2PrepareEvent")){
         $data = analyticsPhase2DecodeEventData($event);
 
         if($type === "store_view"){
-            $event["event_value"] = "store";
+            // Distinguish evidence visits while retaining existing session and dedupe rules.
+            $path = (string)(parse_url((string)($event["page_path"] ?? ""), PHP_URL_PATH) ?? "");
+            $shippingEvidence = preg_match('~(?:^|/)envios-seguros(?:[.]php)?/?$~iD', $path) === 1;
+            $event["event_value"] = $shippingEvidence ? "shipping_evidence" : "store";
+            if($shippingEvidence){
+                $data["landing_type"] = "shipping_evidence";
+            }
         }
 
         if($type === "product_view" || $type === "gallery_image_view"){

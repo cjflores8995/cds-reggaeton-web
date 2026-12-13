@@ -445,6 +445,7 @@
                 metric("Carrito", number(overview.add_to_cart_sessions), percent(rates.product_to_cart) + " desde vista") +
                 metric("WhatsApp", number(overview.whatsapp_sessions), percent(rates.session_to_whatsapp) + " de sesiones", true) +
                 metric("Valor potencial", money(overview.potential_value), "no ventas confirmadas", true) +
+                metric("Envíos seguros", number(overview.shipping_evidence_views), number(overview.shipping_evidence_visitors) + " visitantes · " + number(overview.shipping_evidence_sessions) + " sesiones") +
             '</section>' +
             '<div class="analytics-dashboard-grid-two analytics-dashboard-grid-two--charts">' +
                 chartPanel("Actividad diaria", "Sesiones y vistas de CD a lo largo del período.", "analyticsDailyChart", "is-wide-chart") +

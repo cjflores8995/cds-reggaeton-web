@@ -133,6 +133,8 @@
             landingType = "product";
         } else if (query(".artist-landing")) {
             landingType = "artist";
+        } else if (query(".rer-shipping-page")) {
+            landingType = "shipping_evidence";
         }
 
         track("store_view", {

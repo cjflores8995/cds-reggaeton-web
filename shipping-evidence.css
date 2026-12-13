@@ -33,3 +33,41 @@
 .rer-shipping-banner.rer-shipping-banner--buyers a.rer-shipping-cta:focus-visible{outline:2px solid #151515;outline-offset:3px}
 .rer-shipping-banner--buyers p.rer-trust-coverage{margin:0;color:#626262;font-size:clamp(13px,1.6vw,18px);line-height:1.4}
 @media(max-width:760px){.rer-shipping-banner--buyers .rer-trust-body{padding:22px 14px;gap:19px}.rer-shipping-banner--buyers .rer-trust-strip{font-size:12px;padding:15px 10px}.rer-shipping-banner--buyers .rer-trust-proof-item{flex-direction:column;gap:8px;padding:4px 8px;text-align:center;font-size:13px}.rer-shipping-banner--buyers .rer-trust-proof-item svg{width:36px}.rer-shipping-banner.rer-shipping-banner--buyers a.rer-shipping-cta{font-size:15px;padding:14px 10px}}
+
+/* Editorial evidence page – option 1; independent from home and admin. */
+.rer-shipping-page{padding-top:20px;padding-bottom:42px}
+.rer-shipping-page .rer-shipping-intro.rer-evidence-editorial{max-width:none;width:100%;margin:0 0 30px;text-align:left}
+.rer-shipping-page .rer-evidence-strip{display:block;width:100%;max-width:none;box-sizing:border-box;margin:0;padding:15px 12px;background:#007d3c;color:#fff;font-size:clamp(11px,1.6vw,17px);font-weight:800;letter-spacing:.06em;text-align:center;line-height:1.35}
+.rer-shipping-page .rer-evidence-heading{padding-top:24px}
+.rer-shipping-page .rer-evidence-eyebrow{margin:0 0 9px;color:#171717;font-weight:800;font-size:clamp(11px,1.4vw,14px);letter-spacing:.14em;line-height:1.4}
+.rer-shipping-page .rer-evidence-heading h1,.rer-shipping-page .rer-evidence-heading h2{margin:0;color:#111;font-size:clamp(32px,5.8vw,76px);font-weight:900;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
+.rer-shipping-page .rer-evidence-heading h2{font-size:clamp(30px,4.7vw,58px)}
+.rer-shipping-page .rer-evidence-lead{margin:14px 0 0;max-width:720px;color:#555;font-size:clamp(15px,1.6vw,19px);line-height:1.5}
+.rer-shipping-page .rer-shipping-benefits{margin-top:22px;gap:8px}
+.rer-shipping-page .rer-shipping-benefits .rer-shipping-benefit{border-radius:0;min-height:100px;padding:12px 6px;gap:8px}
+.rer-shipping-page .rer-shipping-benefits .rer-shipping-benefit-icon{background:#fff;color:#007d3c;border-radius:0;width:40px;height:40px}
+.rer-shipping-page .rer-shipping-benefit-icon svg{width:32px;height:32px}
+.rer-shipping-page .rer-evidence-section{border-top:1px solid #dedede;padding-top:0}
+.rer-shipping-page .rer-evidence-filters{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 10px}
+.rer-shipping-page .rer-evidence-filters[hidden]{display:none}
+.rer-shipping-page .rer-evidence-filters button{box-sizing:border-box;min-height:42px;border:1px solid #dedede;border-radius:0;background:#fff;color:#171717;padding:9px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.rer-shipping-page .rer-evidence-filters button[aria-pressed="true"]{background:#171717;color:#fff;border-color:#171717}
+.rer-shipping-page .rer-evidence-filters button:hover:not([aria-pressed="true"]){border-color:#007d3c;color:#007d3c}
+.rer-shipping-page .rer-shipping-note{margin:10px 0 16px;font-size:12px;color:#626262;line-height:1.45}
+.rer-shipping-page .rer-shipping-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rer-shipping-page .rer-shipping-card{display:flex;flex-direction:column;border-radius:0}
+.rer-shipping-page .rer-evidence-open{display:flex;flex-direction:column;flex:1;aspect-ratio:auto;background:#fff;color:#171717;text-decoration:none;min-width:0;overflow:hidden}
+.rer-shipping-page .rer-evidence-thumb{display:block;aspect-ratio:3/4;background:#f3f3f3;border-bottom:1px solid #e1e1e1;overflow:hidden}
+.rer-shipping-page .rer-evidence-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.rer-shipping-page .rer-shipping-card-info{display:grid;align-content:start;flex:1;gap:6px;padding:12px}
+.rer-shipping-page .rer-shipping-card-info strong{font-size:clamp(16px,2vw,22px);font-weight:800;line-height:1.2}
+.rer-shipping-page .rer-shipping-card-info .rer-evidence-status{font-size:12px;font-weight:700;line-height:1.35;color:#00713b}
+.rer-shipping-page .rer-evidence-status.is-received{color:#00602c}
+.rer-shipping-page .rer-shipping-card-info .rer-evidence-carrier{color:#626262}
+.rer-shipping-page .rer-evidence-view{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 6px;background:#171717;color:#fff;font-weight:700;font-size:13px;text-align:center}
+.rer-shipping-page .rer-evidence-view svg{width:16px;height:16px;flex:none}
+.rer-shipping-page .rer-evidence-open:hover .rer-evidence-view{background:#007d3c}
+.rer-shipping-page .rer-evidence-open:focus-visible{outline:2px solid #007d3c;outline-offset:-2px}
+.rer-shipping-page .rer-evidence-filters button:focus-visible{outline:2px solid #007d3c;outline-offset:2px}
+@media(max-width:1050px){.rer-shipping-page .rer-shipping-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.rer-shipping-page{padding-top:16px;padding-bottom:26px}.rer-shipping-page .rer-shipping-intro.rer-evidence-editorial{margin-bottom:22px}.rer-shipping-page .rer-evidence-heading{padding-top:18px}.rer-shipping-page .rer-evidence-heading h1{font-size:clamp(32px,8.7vw,48px)}.rer-shipping-page .rer-evidence-heading h2{font-size:clamp(29px,7.5vw,42px)}.rer-shipping-page .rer-evidence-lead{margin-top:10px}.rer-shipping-page .rer-shipping-benefits{margin-top:16px;gap:6px}.rer-shipping-page .rer-shipping-benefits .rer-shipping-benefit{min-height:84px;padding:9px 4px;gap:6px}.rer-shipping-page .rer-shipping-benefit-icon svg{width:28px;height:28px}.rer-shipping-page .rer-shipping-benefit strong{font-size:11px}.rer-shipping-page .rer-evidence-filters{margin-top:14px;gap:5px}.rer-shipping-page .rer-evidence-filters button{font-size:12px;padding:8px 10px}.rer-shipping-page .rer-shipping-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rer-shipping-page .rer-shipping-card-info{padding:9px}.rer-shipping-page .rer-evidence-view{font-size:12px}}

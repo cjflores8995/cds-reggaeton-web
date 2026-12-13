@@ -2,6 +2,8 @@
 require_once __DIR__.'/config.php';
 require_once __DIR__.'/seo.php';
 require_once __DIR__.'/shipping-evidence-helper.php';
+require_once __DIR__.'/database/seeds/rer-shipping-seed.php';
+$seedReady=rerShippingSeedInitial($connection);
 $storeBaseUrl=seoUrl(); $items=rerShippingRows($connection); $cities=[];
 foreach($items as $r){if($r['images'])$cities[$r['city']]=true;}
 ksort($cities); $labels=rerShippingStatuses();

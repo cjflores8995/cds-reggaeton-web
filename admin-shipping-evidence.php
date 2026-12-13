@@ -5,6 +5,8 @@ header('X-Robots-Tag: noindex, nofollow, noarchive');
 header('Cache-Control: no-store');
 if(session_status()!==PHP_SESSION_ACTIVE)adminAuthStartSession();
 if(!adminAuthSessionIsValid()){header('Location: '.$baseurl.'admin.php');exit;}
+require_once __DIR__.'/database/seeds/rer-shipping-seed.php';
+$seedReady=rerShippingSeedInitial($connection);
 $ready=rerShippingReady($connection);
 $error='';$labels=rerShippingStatuses();$carriers=rerShippingCarriers();
 if($_SERVER['REQUEST_METHOD']==='POST' && $ready){

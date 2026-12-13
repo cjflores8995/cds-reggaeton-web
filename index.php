@@ -86,7 +86,7 @@ $storeSocialLinks = [
     ],
     [
         'label' => 'YouTube',
-        'handle' => '@reggaeton.el.real',
+        'handle' => '@reggaetonelreal',
         'url' => trim((string)($socialyoutube ?? ''))
     ],
     [

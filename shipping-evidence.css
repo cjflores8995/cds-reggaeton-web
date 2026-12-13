@@ -17,14 +17,19 @@
 /* Square corners: public trust banner and shipping gallery only. */
 .rer-shipping-banner,.rer-shipping-banner a,.rer-shipping-banner a.rer-shipping-cta,.rer-shipping-benefits .rer-shipping-benefit,.rer-shipping-benefits .rer-shipping-benefit-icon,.rer-shipping-toolbar select,.rer-shipping-card,.site-header .header-actions .rer-shipping-return,.rer-viewer-controls button{border-radius:0}
 
-/* Home trust option 4: green national-shipping strip, white body, square corners. */
-.rer-shipping-banner.rer-shipping-banner--national{display:block;background:#fff;color:#151515;border:1px solid #dedede;border-radius:0;padding:0;overflow:hidden}
-.rer-shipping-national{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 10px;background:#007d3c;color:#fff;font-size:clamp(11px,1.5vw,15px);font-weight:800;letter-spacing:.10em;line-height:1.3;text-align:center}
-.rer-shipping-national svg{flex:none}
-.rer-shipping-national-body{display:grid;justify-items:center;gap:14px;padding:clamp(22px,3vw,38px) 18px;text-align:center}
-.rer-shipping-national-shield{color:#007d3c;width:48px;height:48px}
-.rer-shipping-banner--national h2{color:#111;font-size:clamp(30px,4.5vw,52px);font-weight:900;letter-spacing:-.045em;line-height:1.06}
-.rer-shipping-banner--national p{max-width:570px;color:#333;font-size:clamp(14px,1.7vw,18px);line-height:1.5}
-.rer-shipping-banner--national a.rer-shipping-cta{background:#171717;color:#fff;border-radius:0;box-shadow:none;width:min(100%,420px);margin-top:3px}
-.rer-shipping-banner--national a.rer-shipping-cta:hover{background:#353535;color:#fff}
-@media(max-width:760px){.rer-shipping-national-body{padding:22px 14px;gap:12px}.rer-shipping-national-shield{width:42px;height:42px}.rer-shipping-banner--national h2{font-size:clamp(29px,7.4vw,42px)}}
+/* Approved buyer-evidence banner. Scoped to the homepage; gallery and admin styles unchanged. */
+.rer-shipping-home .rer-shipping-banner.rer-shipping-banner--buyers{display:block;width:100%;max-width:none;box-sizing:border-box;overflow:hidden;padding:0;border:1px solid #dedede;border-radius:0;background:#fff;color:#151515;text-align:center}
+.rer-shipping-banner--buyers .rer-trust-strip{display:block;width:100%;max-width:none;box-sizing:border-box;margin:0;padding:clamp(14px,2vw,22px) 16px;background:#007d3c;color:#fff;font-size:clamp(12px,1.7vw,20px);font-weight:800;letter-spacing:.035em;line-height:1.35;text-align:center;border-radius:0}
+.rer-shipping-banner--buyers .rer-trust-body{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;box-sizing:border-box;width:100%;max-width:none;gap:clamp(16px,2.6vw,30px);padding:clamp(22px,3.5vw,42px) clamp(14px,3.5vw,40px)}
+.rer-shipping-banner--buyers .rer-trust-main-icon{display:block;color:#007d3c;width:clamp(38px,5vw,58px);height:auto}
+.rer-shipping-banner--buyers h2{margin:0;color:#111;font-size:clamp(28px,4.3vw,52px);font-weight:900;letter-spacing:-.04em;line-height:1.1;text-align:center;text-wrap:balance}
+.rer-shipping-banner--buyers .rer-trust-proof{width:100%;max-width:860px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;padding:4px 0;box-sizing:border-box}
+.rer-shipping-banner--buyers .rer-trust-proof-item{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 12px;min-width:0;font-size:clamp(14px,2vw,23px);font-weight:600;line-height:1.25;color:#151515}
+.rer-shipping-banner--buyers .rer-trust-proof-item+.rer-trust-proof-item{border-left:1px solid #d8d8d8}
+.rer-shipping-banner--buyers .rer-trust-proof-item svg{display:block;flex:none;width:clamp(32px,4.5vw,50px);height:auto;color:#007d3c}
+.rer-shipping-banner.rer-shipping-banner--buyers a.rer-shipping-cta{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:8px;align-items:center;width:100%;max-width:860px;min-height:52px;margin:0;padding:clamp(14px,2.1vw,20px) 16px;background:#007d3c;color:#fff;border-radius:0;box-shadow:none;font-size:clamp(15px,2vw,22px);line-height:1.25;font-weight:800;text-align:center;text-decoration:none}
+.rer-shipping-banner--buyers .rer-shipping-cta span{padding-left:24px}
+.rer-shipping-banner.rer-shipping-banner--buyers a.rer-shipping-cta:hover{background:#006530;color:#fff}
+.rer-shipping-banner.rer-shipping-banner--buyers a.rer-shipping-cta:focus-visible{outline:2px solid #151515;outline-offset:3px}
+.rer-shipping-banner--buyers p.rer-trust-coverage{margin:0;color:#626262;font-size:clamp(13px,1.6vw,18px);line-height:1.4}
+@media(max-width:760px){.rer-shipping-banner--buyers .rer-trust-body{padding:22px 14px;gap:19px}.rer-shipping-banner--buyers .rer-trust-strip{font-size:12px;padding:15px 10px}.rer-shipping-banner--buyers .rer-trust-proof-item{flex-direction:column;gap:8px;padding:4px 8px;text-align:center;font-size:13px}.rer-shipping-banner--buyers .rer-trust-proof-item svg{width:36px}.rer-shipping-banner.rer-shipping-banner--buyers a.rer-shipping-cta{font-size:15px;padding:14px 10px}}

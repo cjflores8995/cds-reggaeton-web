@@ -14,18 +14,18 @@ ksort($cities); $labels=rerShippingStatuses();
 <meta name="robots" content="<?=rerShippingEsc(seoPublicRobots())?>">
 <link rel="canonical" href="<?=rerShippingEsc(seoUrl('envios-seguros'))?>">
 <link rel="icon" href="<?=rerShippingEsc(seoPublicFaviconUrl())?>" type="image/png">
-<?php foreach(['store.css?v=3','store-branding.css?v=1','store-footer.css?v=1','store-mobile.css?v=5','shipping-evidence.css?v=1'] as $css): ?>
+<?php foreach(['store.css?v=3','store-branding.css?v=1','store-footer.css?v=1','store-mobile.css?v=5','shipping-evidence.css?v=2'] as $css): ?>
 <link rel="stylesheet" href="<?=rerShippingEsc($storeBaseUrl.$css)?>" <?=$css==='store-mobile.css?v=5'?'media="(max-width: 760px)"':''?>>
 <?php endforeach; ?>
 <script src="<?=rerShippingEsc($storeBaseUrl.'shipping-evidence.js?v=1')?>" defer></script></head><body>
 <header class="site-header"><div class="page-shell site-header__main">
 <a class="brand brand--official" href="<?=rerShippingEsc($storeBaseUrl)?>" aria-label="Reggaeton El Real, inicio"><img class="brand__official-logo brand__official-logo--desktop" src="<?=rerShippingEsc($storeBaseUrl.'images/branding/originals/reggaeton-el-real-logo-horizontal-black.png')?>" alt="Reggaeton El Real"><img class="brand__official-logo brand__official-logo--mobile" src="<?=rerShippingEsc($storeBaseUrl.'images/branding/originals/reggaeton-el-real-isotipo.png')?>" alt="Reggaeton El Real"></a>
 <nav class="main-nav" aria-label="Navegación principal"><a href="<?=rerShippingEsc($storeBaseUrl.'#catalogo')?>">TIENDA</a><a href="<?=rerShippingEsc(seoUrl('envios-seguros'))?>" aria-current="page">ENVÍOS SEGUROS</a></nav>
-<div class="header-actions"><a class="cart-button" href="<?=rerShippingEsc($storeBaseUrl.'#catalogo')?>">VOLVER A LA TIENDA</a></div>
+<div class="header-actions"><a class="rer-shipping-return" href="<?=rerShippingEsc($storeBaseUrl.'#catalogo')?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7M5 12h14"/></svg><span>Volver a la tienda</span></a></div>
 </div></header>
 <main class="page-shell rer-shipping-page">
 <header class="rer-shipping-intro"><p class="eyebrow">ENVÍOS SEGUROS</p><h1>Compra con confianza</h1><p>Realizamos envíos de CDs a todo Ecuador mediante Servientrega. Conoce las evidencias reales de nuestros envíos y conversaciones con compradores.</p>
-<div class="rer-shipping-benefits"><span>Cobertura nacional</span><span>Comprobantes reales</span><span>Atención directa</span></div></header>
+<div class="rer-shipping-benefits"><div class="rer-shipping-benefit"><span class="rer-shipping-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 5h14v13H1zM15 9h4l4 4v5h-8"/><circle cx="5.5" cy="18.5" r="2.5" fill="#f2f2f2"/><circle cx="18.5" cy="18.5" r="2.5" fill="#f2f2f2"/></svg></span><strong>Cobertura nacional</strong></div><div class="rer-shipping-benefit"><span class="rer-shipping-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 15l3 3 5-6"/></svg></span><strong>Comprobantes reales</strong></div><div class="rer-shipping-benefit"><span class="rer-shipping-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.5-4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></span><strong>Atención directa</strong></div></div></header>
 <section aria-labelledby="rer-gallery-title"><div class="rer-shipping-toolbar"><h2 id="rer-gallery-title">Evidencias de envíos</h2><label>Ciudad <select id="rer-city"><option value="*">Todas</option>
 <?php foreach(array_keys($cities) as $city): ?><option value="<?=rerShippingEsc($city)?>"><?=rerShippingEsc($city===''?'Sin ciudad indicada':$city)?></option><?php endforeach; ?>
 </select></label></div><p class="rer-shipping-note">Datos personales protegidos. Un envío documentado no implica recepción confirmada.</p>

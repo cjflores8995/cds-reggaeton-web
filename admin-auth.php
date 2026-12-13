@@ -22,6 +22,7 @@ function adminAuthCurrentScript(){
 
 function adminAuthProtectedScripts(){
     return [
+        "admin-shipping-evidence.php",
         "admin-product-new.php",
         "artists.php",
         "image-settings.php",
@@ -470,7 +471,8 @@ function adminAuthCsrfRequiredForScript($script){
             "image-settings.php",
             "postupdate.php",
             "postupload.php",
-            "admin-actions.php"
+            "admin-actions.php",
+            "admin-shipping-evidence.php"
         ],
         true
     );

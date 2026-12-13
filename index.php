@@ -475,6 +475,7 @@ $seoHomeJsonLd = [
     <link rel="stylesheet" href="<?php echo e($storeBaseUrl); ?>store.css?v=3">
     <link rel="stylesheet" href="<?php echo e($storeBaseUrl); ?>store-branding.css?v=1">
     <link rel="stylesheet" href="<?php echo e($storeBaseUrl); ?>store-footer.css?v=1">
+    <link rel="stylesheet" href="<?php echo e($storeBaseUrl); ?>shipping-evidence.css?v=1">
     <link rel="stylesheet" href="<?php echo e($storeBaseUrl); ?>store-social-highlight.css?v=2">
     <link rel="stylesheet" href="<?php echo e($storeBaseUrl); ?>catalog-toolbar.css?v=1">
     <link rel="stylesheet" href="<?php echo e($storeBaseUrl); ?>catalog-carousel.css?v=2">
@@ -541,6 +542,7 @@ $seoHomeJsonLd = [
                 <a href="#catalogo">TIENDA</a>
                 <a href="#coleccion">COLECCIÓN</a>
                 <a href="#nosotros">NOSOTROS</a>
+                <a href="<?php echo e(seoUrl('envios-seguros')); ?>">ENVÍOS SEGUROS</a>
             </nav>
 
             <div class="header-actions">
@@ -640,6 +642,7 @@ $seoHomeJsonLd = [
             </section>
         <?php endif; ?>
 
+        <?php require __DIR__ . '/shipping-evidence-banner.php'; ?>
         <?php require __DIR__ . '/home-featured-view.php'; ?>
 
         <section class="catalog-section" id="catalogo">

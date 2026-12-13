@@ -1,0 +1,26 @@
+.rer-sold-home,.rer-sold-archive{padding-top:28px;padding-bottom:28px}
+.rer-sold-showcase{background:#151515;color:#fff;border-radius:0;padding:clamp(18px,4vw,48px);box-sizing:border-box}
+.rer-sold-showcase h1,.rer-sold-showcase h2,.rer-sold-showcase h3,.rer-sold-showcase p{margin:0;color:inherit}
+.rer-sold-showcase .rer-sold-eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;color:#bdbdbd;margin-bottom:12px}
+.rer-sold-showcase>h1,.rer-sold-showcase>h2{font-size:clamp(40px,7vw,84px);line-height:.98;letter-spacing:-.045em;font-weight:900}
+.rer-sold-showcase .rer-sold-subtitle{font-size:clamp(21px,3vw,34px);font-weight:700;color:#c6c6c6;margin-top:8px}
+.rer-sold-showcase .rer-sold-description{font-size:14px;margin-top:14px;color:#e2e2e2;line-height:1.5}
+.rer-sold-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:24px}
+.rer-sold-card{min-width:0;display:flex;flex-direction:column;gap:4px}
+.rer-sold-cover{position:relative;overflow:hidden;aspect-ratio:1;background:#292929;border:1px solid #444;border-radius:0}
+.rer-sold-cover img{display:block;width:100%;height:100%;object-fit:contain;filter:brightness(.76) saturate(.9)}
+.rer-sold-stamp{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-15deg);display:block;width:145%;padding:6px 0;text-align:center;background:#151515e8;border-top:1px solid #fff;border-bottom:1px solid #fff;color:#fff;font-size:clamp(11px,1.5vw,18px);letter-spacing:.09em;font-weight:900;line-height:1.15}
+.rer-sold-card h3{font-size:13px;font-weight:700;overflow-wrap:anywhere;line-height:1.25;margin-top:5px}
+.rer-sold-card p{font-size:11px;color:#bdbdbd;overflow-wrap:anywhere}
+.rer-sold-actions{display:grid;justify-items:center;text-align:center;gap:14px;margin-top:28px;padding-top:22px;border-top:1px solid #555}
+.rer-sold-actions h2,.rer-sold-actions h3{font-size:clamp(19px,3vw,28px);font-weight:700}
+.rer-sold-primary,.rer-sold-secondary,.rer-sold-return,.rer-sold-pagination a{border-radius:0;box-sizing:border-box;font-weight:700;text-decoration:none}
+.rer-sold-primary{display:flex;align-items:center;justify-content:center;gap:16px;width:min(100%,360px);padding:14px;background:#fff;color:#151515;min-height:44px;text-align:center}
+.rer-sold-primary:hover{background:#e5e5e5;color:#151515}
+.rer-sold-secondary{color:#fff;text-decoration:underline;text-underline-offset:4px;padding:8px;font-size:13px}
+.rer-sold-secondary:hover{color:#ccc}
+.site-header .rer-sold-return{display:inline-flex;align-items:center;justify-content:center;padding:10px;border:1px solid #222;color:#151515;background:#fff;font-size:12px;min-height:44px}
+.rer-sold-pagination{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:24px;font-size:13px}
+.rer-sold-pagination a{color:#fff;border:1px solid #777;padding:10px}
+.rer-sold-showcase a:focus-visible,.rer-sold-return:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:760px){.rer-sold-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:18px}.rer-sold-showcase{padding:18px 12px}.rer-sold-card h3{font-size:12px}.rer-sold-card p{font-size:10px}.rer-sold-stamp{font-size:clamp(10px,2.8vw,15px);padding:5px 0}.rer-sold-home,.rer-sold-archive{padding-top:18px;padding-bottom:18px}}

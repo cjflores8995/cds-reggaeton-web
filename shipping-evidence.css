@@ -13,3 +13,6 @@
 .rer-shipping-return:focus-visible,.rer-shipping-cta:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media(max-width:760px){.rer-shipping-benefits .rer-shipping-benefit{min-height:92px;gap:8px;padding:10px 4px}.rer-shipping-benefits .rer-shipping-benefit-icon{width:38px;height:38px}.rer-shipping-benefit-icon svg{width:22px;height:22px}.site-header .header-actions .rer-shipping-return{min-height:44px;padding:9px 11px;font-size:12px;gap:6px}.rer-shipping-return svg{width:18px;height:18px}.rer-shipping-intro{margin-bottom:24px}}
 @media(prefers-reduced-motion:reduce){.rer-shipping-return,.rer-shipping-banner a.rer-shipping-cta{transition:none}}
+
+/* Square corners: public trust banner and shipping gallery only. */
+.rer-shipping-banner,.rer-shipping-banner a,.rer-shipping-banner a.rer-shipping-cta,.rer-shipping-benefits .rer-shipping-benefit,.rer-shipping-benefits .rer-shipping-benefit-icon,.rer-shipping-toolbar select,.rer-shipping-card,.site-header .header-actions .rer-shipping-return,.rer-viewer-controls button{border-radius:0}

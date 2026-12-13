@@ -475,7 +475,8 @@ $seoHomeJsonLd = [
     <link rel="stylesheet" href="<?php echo e($storeBaseUrl); ?>store.css?v=3">
     <link rel="stylesheet" href="<?php echo e($storeBaseUrl); ?>store-branding.css?v=1">
     <link rel="stylesheet" href="<?php echo e($storeBaseUrl); ?>store-footer.css?v=1">
-    <link rel="stylesheet" href="<?php echo e($storeBaseUrl); ?>shipping-evidence.css?v=2">
+    <link rel="stylesheet" href="<?php echo e($storeBaseUrl); ?>shipping-evidence.css?v=3">
+    <link rel="stylesheet" href="<?php echo e($storeBaseUrl); ?>store-sold-showcase.css?v=1">
     <link rel="stylesheet" href="<?php echo e($storeBaseUrl); ?>store-social-highlight.css?v=2">
     <link rel="stylesheet" href="<?php echo e($storeBaseUrl); ?>catalog-toolbar.css?v=1">
     <link rel="stylesheet" href="<?php echo e($storeBaseUrl); ?>catalog-carousel.css?v=2">
@@ -894,6 +895,7 @@ $seoHomeJsonLd = [
                 </article>
             </div>
         </section>
+        <?php require __DIR__ . '/home-sold-showcase.php'; ?>
     </main>
 
     <?php require __DIR__ . '/store-footer.php'; ?>
